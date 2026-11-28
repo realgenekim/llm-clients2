@@ -1,0 +1,24 @@
+#kaocha/v1
+{:plugins [:kaocha.plugin/notifier]
+
+ ;; Configuring a command is optional. Since CI does not have desktop
+ ;; notifications we pipe to a file instead.
+ ;:kaocha.plugin.notifier/command
+ ;         "sh -c 'echo \"%{title}\n%{message}\n%{failed?}\n%{count}\n%{urgency}\" > /tmp/kaocha.txt'"
+
+
+ ;; Fallbacks:
+
+ ;; :kaocha.plugin.notifier/command
+ ;; "notify-send -a Kaocha %{title} %{message} -i %{icon} -u %{urgency}"
+
+ ;; :kaocha.plugin.notifier/command
+ ;; "terminal-notifier -message %{message} -title %{title} -appIcon %{icon}"
+
+ :tests [{:id         :unit
+          ;; Paid model calls: skipped by default. Run them with
+          ;; LLM_CLIENTS_LIVE=1 ... --focus-meta :integration
+          :skip-meta  [:integration]}]}
+          ;:test-paths ["test/tweets"]}]}
+         ;{:id         :features
+         ; :test-paths ["test/features"]}]}

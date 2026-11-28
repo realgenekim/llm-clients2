@@ -1,0 +1,1 @@
+{"inputs":["https://youtu.be/dQw4w9WgXcQ"],"model":"gemini-3.8-flash","question":"In one sentence, what is this video?","text":"This is the music video for Rick Astley's 1987 hit pop song \"Never Gonna Give You Up.\"","usage":{"output_tokens":26,"prompt_tokens":19397,"thoughts_tokens":94,"total_tokens":19517}}

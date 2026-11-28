@@ -1,0 +1,9 @@
+.cpcache/
+.nrepl-port
+.clj-kondo/.cache/
+.lsp/
+.dev-loop/
+.clerk/
+out/
+target/
+secrets/

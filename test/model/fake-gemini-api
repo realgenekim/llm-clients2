@@ -1,0 +1,36 @@
+#!/bin/sh
+set -eu
+
+case "${1-}" in
+  --version) printf '%s\n' 'gemini-api 0.5.0' 'fake CLI'; exit 0 ;;
+  generate|analyze) mode=${FAKE_GEMINI_MODE:-${2-}} ;;
+  *) mode=${FAKE_GEMINI_MODE:-${1-}} ;;
+esac
+
+case "$mode" in
+  1|2|3) printf '{"error":{"message":"fake exit %s"}}\n' "$mode" >&2; exit "$mode" ;;
+  slow:*)
+    fixture=${mode#slow:}
+    case "$fixture" in */*) exit 2 ;; esac
+    while IFS= read -r line; do
+      printf '%s\n' "$line"
+      sleep 0.1
+    done < "$(dirname "$0")/fixtures/$fixture"
+    ;;
+  sleep:*)
+    sleep 30 &
+    child=$!
+    printf '%s\n' "$$" "$child" > "${mode#sleep:}"
+    head -n 1 "$(dirname "$0")/fixtures/stream-ok.ndjson"
+    wait "$child"
+    ;;
+  sleep) sleep 30 & wait "$!" ;;
+  *)
+    case "$mode" in
+      *.ndjson|*.json) fixture=$mode ;;
+      *) fixture=${FAKE_GEMINI_FIXTURE:-flash-system-ok.ndjson} ;;
+    esac
+    case "$fixture" in */*) exit 2 ;; esac
+    exec cat "$(dirname "$0")/fixtures/$fixture"
+    ;;
+esac

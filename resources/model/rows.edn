@@ -1,0 +1,26 @@
+[{:id :gemini/flash-low
+  :runner :cli/gemini-api
+  :vendor-id "gemini-3.8-flash"
+  :settings {:thinking :low}
+  :tags #{:cheap}
+  :cost :metered-cheap
+  :caps #{:text :system :video-url :stream}
+  ;; :stream verify! receipt 2026-11-28T07:57:59.465189Z (REPL probe, main log): :status :ok,
+  ;; :first-text-ms 4067, :total-ms 5224
+  ;; :video-url verify! receipt 2026-11-28T06:49:29.461110Z: :status :ok, YouTube URL via
+  ;; gemini-api analyze, :total-ms 5812, :tokens-in 19395, :tokens-out 21
+  ;; verify! receipt: ~/.local/state/llm-clients/receipts-test/2026-11-28.edn (written by a live test), :status :ok,
+  ;; :model-answered "gemini-3.8-flash", :total-ms 5543, :tokens-in 12, :tokens-out 1
+  :best-known-way {:owner :llm-clients
+                   :verified-at "2026-11-28"
+                   :runner-version "gemini-api 0.5.0"
+                   :evidence "2026-11-28T06:42:08.417861Z"
+                   :caps #{:text :system :video-url :stream}}}
+ {:id :gemini/neon
+  :runner :cli/gemini-api
+  :vendor-id "gemini-4-neon"
+  :settings {}
+  :tags #{:smart}
+  :cost :metered
+  :caps #{}
+  :best-known-way nil}]
